@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-lightbg text-gray-900 transition-colors duration-300;
+    min-height: 100vh;
+  }
+
+  .dark body {
+    @apply bg-darkbg text-gray-100;
+  }
+}
+
+/* ── Custom Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { @apply bg-gray-100 dark:bg-darkcard; }
+::-webkit-scrollbar-thumb { @apply bg-primary-300 dark:bg-primary-700 rounded-full; }
+
+/* ── Reusable Component Utilities ────────────────────────────────────────── */
+@layer components {
+
+  /* Auth card */
+  .auth-card {
+    @apply bg-white dark:bg-darkcard rounded-xl2 shadow-card dark:shadow-card-dark
+           transition-all duration-300;
+  }
+
+  /* Input base */
+  .input-base {
+    @apply w-full rounded-xl border border-gray-200 dark:border-darkborder
+           bg-gray-50 dark:bg-darkbg
+           text-gray-900 dark:text-gray-100
+           placeholder-gray-400 dark:placeholder-gray-500
+           px-4 py-3 pl-12
+           text-sm font-medium
+           outline-none
+           transition-all duration-200
+           focus:border-primary-500 dark:focus:border-primary-400
+           focus:bg-white dark:focus:bg-darkcard
+           focus:ring-2 focus:ring-primary-500/20;
+  }
+
+  .input-error {
+    @apply border-danger focus:border-danger focus:ring-danger/20;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply w-full flex items-center justify-center gap-2
+           bg-gradient-primary text-white
+           font-semibold text-sm
+           py-3 px-6 rounded-xl
+           shadow-lg shadow-primary-500/30
+           hover:shadow-xl hover:shadow-primary-500/40
+           hover:-translate-y-0.5
+           active:translate-y-0
+           transition-all duration-200
+           disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply flex items-center justify-center gap-2
+           border-2 border-primary-500 text-primary-600 dark:text-primary-400
+           font-semibold text-sm
+           py-2.5 px-5 rounded-xl
+           hover:bg-primary-50 dark:hover:bg-primary-900/20
+           active:scale-95
+           transition-all duration-200;
+  }
+
+  /* Label */
+  .label {
+    @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5;
+  }
+
+  /* Link */
+  .auth-link {
+    @apply text-primary-600 dark:text-primary-400 font-semibold
+           hover:underline transition-all duration-150 cursor-pointer;
+  }
+
+  /* OTP input */
+  .otp-input {
+    @apply w-12 h-14 text-center text-xl font-bold
+           border-2 border-gray-200 dark:border-darkborder
+           rounded-xl bg-gray-50 dark:bg-darkbg
+           text-gray-900 dark:text-white
+           outline-none caret-primary-500
+           transition-all duration-200
+           focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20
+           focus:bg-white dark:focus:bg-darkcard;
+  }
+
+  .otp-filled {
+    @apply border-primary-500 bg-primary-50 dark:bg-primary-900/20;
+  }
+
+  .otp-error {
+    @apply border-danger bg-red-50 dark:bg-red-900/10;
+  }
+
+  /* Password strength bar */
+  .strength-bar {
+    @apply h-1.5 rounded-full transition-all duration-500;
+  }
+
+  /* Divider */
+  .divider-line {
+    @apply flex-1 h-px bg-gray-200 dark:bg-darkborder;
+  }
+
+  /* Role button */
+  .role-btn {
+    @apply flex-1 py-2.5 px-4 rounded-xl border-2 font-semibold text-sm
+           transition-all duration-200 cursor-pointer;
+  }
+
+  .role-btn-active {
+    @apply bg-primary-600 border-primary-600 text-white shadow-lg shadow-primary-500/30;
+  }
+
+  .role-btn-inactive {
+    @apply border-gray-200 dark:border-darkborder text-gray-600 dark:text-gray-400
+           hover:border-primary-300 hover:text-primary-600;
+  }
+}
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #fff 25%, #93c5fd 50%, #fff 75%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── New Animations for Enhancements ─────────────────────────────────────── */
+
+@keyframes floatSparks {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  50% { transform: translateY(-20px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(-40px) scale(1); opacity: 0; }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 0.5; box-shadow: 0 0 0 0 rgba(37,99,235,0.7); }
+  70% { transform: scale(1.2); opacity: 0; box-shadow: 0 0 0 10px rgba(37,99,235,0); }
+  100% { transform: scale(0.8); opacity: 0; box-shadow: 0 0 0 0 rgba(37,99,235,0); }
+}
+
+@keyframes electricWave {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
+}
+
+@keyframes moveGrid {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(32px); }
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+@keyframes drawCheck {
+  0% { stroke-dasharray: 0, 100; opacity: 0; }
+  100% { stroke-dasharray: 100, 0; opacity: 1; }
+}
+
+@keyframes rippleEffect {
+  to { transform: scale(4); opacity: 0; }
+}
+
+.animate-float-sparks { animation: floatSparks 3s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+.animate-electric-wave { animation: electricWave 3s linear infinite; }
+.animate-move-grid { animation: moveGrid 3s linear infinite; }
+.animate-shake { animation: shakeError 0.4s ease-in-out; }
+.animate-draw-check { animation: drawCheck 0.6s ease-out forwards; }
+
+.glass-modal {
+  @apply bg-white/70 dark:bg-darkcard/70 backdrop-blur-xl border border-white/20 dark:border-darkborder/50 shadow-2xl;
+}
+
+.ripple-span {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleEffect 600ms linear;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
